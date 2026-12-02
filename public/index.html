@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SolPulse Digest — Solana Narrative Rotation &amp; Launchpad Survival Report</title>
+  <style>
+    :root {
+      --paper: #fafaf8;
+      --card: #ffffff;
+      --ink: #111827;
+      --muted: #52525b;
+      --line: #e4e4e7;
+      --accent: #ea580c;
+      --accent-soft: #fff7ed;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-variant-numeric: tabular-nums;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 24px 26px 52px; }
+    .masthead {
+      border-top: 4px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding: 16px 0 14px;
+      display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kicker { font-size: 11.5px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+    .masthead h1 { font-size: 32px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.08; }
+    .masthead p { font-size: 14px; color: var(--muted); margin-top: 4px; }
+    .meta-pills { display: flex; gap: 10px; flex-wrap: wrap; }
+    .mpill {
+      padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--card);
+      font-size: 12px; font-weight: 700; color: var(--ink); text-decoration: none; font-family: var(--mono);
+    }
+    .mpill.cg { background: var(--teal-soft); border-color: #99f6e4; color: var(--teal); }
+
+    .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+    .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    .kpi span { display: block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .kpi strong { display: block; font-size: 24px; font-weight: 900; font-family: var(--mono); margin-top: 6px; }
+    .kpi small { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; margin-bottom: 20px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+    .card-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; gap: 10px; }
+    .card-head h2 { font-size: 17px; font-weight: 850; letter-spacing: -0.02em; }
+    .tag { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 5px; font-family: var(--mono); text-transform: uppercase; }
+    .tag.lead { background: var(--teal-soft); color: var(--teal); }
+    .tag.lag { background: var(--red-soft); color: var(--red); }
+    .tag.ed { background: var(--accent-soft); color: var(--accent); }
+
+    .bar-row { display: grid; grid-template-columns: 130px 1fr 90px 85px; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .bar-name { font-size: 13.5px; font-weight: 750; }
+    .bar-track { height: 18px; background: #f4f4f5; border-radius: 6px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 6px; }
+    .bar-val { text-align: right; font-family: var(--mono); font-size: 13px; font-weight: 800; }
+    .bar-sub { text-align: right; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+    .insight-callout {
+      padding: 14px 16px; border-radius: 10px; background: var(--accent-soft); border-left: 4px solid var(--accent);
+      font-size: 13.5px; line-height: 1.5; margin-bottom: 14px; color: #431407;
+    }
+    .dex-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid #f4f4f5; font-size: 13px; }
+    .dex-row code { font-family: var(--mono); font-weight: 700; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { text-align: left; padding: 9px 8px; font-size: 11px; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--ink); }
+    td { padding: 9px 8px; border-bottom: 1px solid var(--line); font-family: var(--mono); }
+    td.sans { font-family: inherit; }
+
+    .media-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; margin-top: 20px; }
+    pre.digest-box {
+      background: #18181b; color: #f4f4f5; padding: 16px; border-radius: 10px;
+      font-family: var(--mono); font-size: 12px; line-height: 1.5; max-height: 310px; overflow: auto; white-space: pre-wrap;
+    }
+    .btn {
+      padding: 8px 14px; border-radius: 8px; border: 1px solid var(--ink); background: var(--ink); color: #fff;
+      font-size: 12px; font-weight: 750; cursor: pointer; text-decoration: none; display: inline-block;
+    }
+    .btn.outline { background: #fff; color: var(--ink); }
+    .footer {
+      margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: var(--muted);
+    }
+    .footer a { color: var(--teal); font-weight: 700; text-decoration: none; }
+    @media (max-width: 960px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } .grid-2, .media-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="masthead">
+      <div>
+        <div class="kicker">Solana Data Journalism &amp; Market Intelligence</div>
+        <h1>SolPulse Digest</h1>
+        <p>Live Solana Narrative Rotation, Empirical Launchpad Survival Study &amp; Embeddable Market Recap</p>
+      </div>
+      <div class="meta-pills">
+        <span class="mpill" id="tpsPill">Mainnet TPS: Loading…</span>
+        <a class="mpill" href="/api/digest.md" target="_blank">Download Markdown (.md)</a>
+        <a class="mpill cg" href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">Powered by CoinGecko</a>
+      </div>
+    </header>
+
+    <div class="kpi-strip" id="kpiStrip"></div>
+
+    <div class="grid-2">
+      <section class="card">
+        <div class="card-head">
+          <h2>24h Solana Narrative Rotation (Equal-Weighted)</h2>
+          <span class="tag ed">CoinGecko Ecosystem Data</span>
+        </div>
+        <div id="rotationBars"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Live Launchpad Survival Study</h2>
+          <span class="tag lead" id="sampleTag">New Solana Pools</span>
+        </div>
+        <div class="insight-callout" id="survivalHeadline">Computing live survival metrics…</div>
+        <div id="dexBreakdown"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Solana Ecosystem Sector Constituents (Live CoinGecko Markets)</h2>
+        <span class="tag ed">14 Tracked Benchmarks</span>
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Asset</th>
+              <th>Sector</th>
+              <th>Price (USD)</th>
+              <th>24h Change</th>
+              <th>24h Volume</th>
+              <th>Market Cap</th>
+            </tr>
+          </thead>
+          <tbody id="assetsTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="media-grid">
+      <section class="card">
+        <div class="card-head">
+          <h2>Auto-Generated Daily Newsletter &amp; X Thread</h2>
+          <div style="display:flex;gap:8px">
+            <button class="btn" id="copyMdBtn">Copy Markdown</button>
+            <button class="btn outline" id="copyThreadBtn">Copy X Thread</button>
+          </div>
+        </div>
+        <pre class="digest-box" id="mdPreview">Generating live daily market recap…</pre>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Embeddable Live Rotation Widget</h2>
+          <a class="btn outline" href="/embed/rotation" target="_blank">Open Widget ↗</a>
+        </div>
+        <iframe src="/embed/rotation" style="width:100%;height:195px;border:none;border-radius:10px;margin-bottom:12px;"></iframe>
+        <pre class="digest-box" style="max-height:92px">&lt;iframe src="http://127.0.0.1:8794/embed/rotation" width="100%" height="200" frameborder="0"&gt;&lt;/iframe&gt;</pre>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <div><strong>SolPulse Digest</strong> · Built for Long Tail Solana / CoinGecko Hackathon (Track 1: Analytics, Data &amp; Media)</div>
+      <div>Market &amp; Onchain DEX data <a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">Powered by CoinGecko</a> · Live Mainnet TPS via Solana RPC</div>
+    </footer>
+  </div>
+
+  <script>
+    const fmtUsd = (v) => {
+      if (!v) return '$0';
+      if (v >= 1e9) return '$' + (v / 1e9).toFixed(2) + 'B';
+      if (v >= 1e6) return '$' + (v / 1e6).toFixed(1) + 'M';
+      if (v >= 1e3) return '$' + Math.round(v).toLocaleString();
+      return '$' + v.toFixed(2);
+    };
+    const fmtPrice = (v) => (v >= 1 ? '$' + v.toFixed(2) : v >= 0.001 ? '$' + v.toFixed(4) : '$' + v.toExponential(2));
+
+    let currentDigest = null;
+
+    (async () => {
+      const r = await fetch('/api/digest');
+      const d = await r.json();
+      currentDigest = d;
+
+      document.getElementById('tpsPill').textContent = d.solanaTps
+        ? `Solana Mainnet · ${d.solanaTps.toLocaleString()} TPS`
+        : 'Solana Mainnet · Live RPC';
+
+      const lead = d.sectors[0];
+      document.getElementById('kpiStrip').innerHTML = `
+        <div class="kpi"><span>SOL Benchmark</span><strong>$${d.solPriceUsd.toFixed(2)}</strong><small style="color:${d.solChange24hPct>=0?'#0d9488':'#dc2626'}">${d.solChange24hPct>=0?'+':''}${d.solChange24hPct.toFixed(2)}% (24h)</small></div>
+        <div class="kpi"><span>Leading Narrative</span><strong style="color:#0d9488">${d.leadingSector}</strong><small>${lead ? (lead.avgChange24hPct>=0?'+':'')+lead.avgChange24hPct.toFixed(2)+'% avg · Top: '+lead.topMoverSymbol : ''}</small></div>
+        <div class="kpi"><span>Launchpad Survival (≥$25k)</span><strong style="color:#ea580c">${d.survival.survivingAbove25kPct}%</strong><small>Median TVL: $${d.survival.medianReserveUsd.toLocaleString()} (${d.survival.sampleSize} pools)</small></div>
+        <div class="kpi"><span>Live Solana Throughput</span><strong>${d.solanaTps ? d.solanaTps.toLocaleString() : '—'} TPS</strong><small>Slot ${d.solanaSlot ? d.solanaSlot.toLocaleString() : 'Live'}</small></div>
+      `;
+
+      const maxAbs = Math.max(4, ...d.sectors.map((s) => Math.abs(s.avgChange24hPct)));
+      document.getElementById('rotationBars').innerHTML = d.sectors.map((s) => {
+        const w = Math.max(8, Math.round((Math.abs(s.avgChange24hPct) / maxAbs) * 100));
+        const col = s.avgChange24hPct >= 0 ? '#0d9488' : '#dc2626';
+        return `<div class="bar-row">
+          <div class="bar-name">${s.sector}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${w}%;background:${col}"></div></div>
+          <div class="bar-val" style="color:${col}">${s.avgChange24hPct>=0?'+':''}${s.avgChange24hPct.toFixed(2)}%</div>
+          <div class="bar-sub">${s.volumeSharePct.toFixed(1)}% vol</div>
+        </div>`;
+      }).join('');
+
+      document.getElementById('sampleTag').textContent = `${d.survival.sampleSize} Live New Pools`;
+      document.getElementById('survivalHeadline').textContent = d.survival.headlineInsight;
+      document.getElementById('dexBreakdown').innerHTML =
+        `<div class="dex-row"><span>Sub-scale launches (&lt;$10k TVL)</span><code>${d.survival.subScaleBelow10kPct}%</code></div>
+         <div class="dex-row"><span>Healthy 2-sided flow (30%–75% buys)</span><code>${d.survival.balancedFlowPct}%</code></div>
+         <div class="dex-row"><span>Median 1h Vol / TVL Turnover</span><code>${d.survival.medianTurnover1h}×</code></div>` +
+        d.survival.dexBreakdown.slice(0, 4).map((x) =>
+          `<div class="dex-row"><span>Venue: <strong>${x.dex}</strong></span><code>${x.count} pools (${x.sharePct}%)</code></div>`
+        ).join('');
+
+      document.getElementById('assetsTable').innerHTML = d.assets.slice(0, 10).map((a) => `
+        <tr>
+          <td class="sans"><strong>${a.symbol}</strong> <span style="color:#71717a">${a.name}</span></td>
+          <td class="sans">${a.sector}</td>
+          <td>${fmtPrice(a.priceUsd)}</td>
+          <td style="color:${a.change24hPct>=0?'#0d9488':'#dc2626'};font-weight:700">${a.change24hPct>=0?'+':''}${a.change24hPct.toFixed(2)}%</td>
+          <td>${fmtUsd(a.volume24hUsd)}</td>
+          <td>${fmtUsd(a.marketCapUsd)}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('mdPreview').textContent = d.markdownNewsletter;
+    })();
+
+    document.getElementById('copyMdBtn').addEventListener('click', () => {
+      if (currentDigest) navigator.clipboard?.writeText(currentDigest.markdownNewsletter);
+    });
+    document.getElementById('copyThreadBtn').addEventListener('click', () => {
+      if (currentDigest) navigator.clipboard?.writeText(currentDigest.shareableXThread.join('\n\n---\n\n'));
+    });
+  </script>
+</body>
+</html>
